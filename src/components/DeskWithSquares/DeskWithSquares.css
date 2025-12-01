@@ -1,0 +1,5 @@
+.desk-with-squares {
+    display: grid;
+    grid-template-columns: repeat(6, 50px);
+    gap: 5px;
+}

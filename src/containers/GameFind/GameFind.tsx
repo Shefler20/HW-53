@@ -18,12 +18,13 @@ const GameFind = () => {
             if (!newBoard[index].hidden) return prev;
             newBoard[index].hidden = false;
 
+            setAttempts((prev) => prev + 1);
+
             if (newBoard[index].hasItem) {
                 setGameOver(true);
             }
             return newBoard;
         });
-        setAttempts((prev) => prev + 1);
     };
 
     const handleNewBoard = () => {

@@ -13,18 +13,20 @@ const GameFind = () => {
 
     const handleSquareClick = (index: number) => {
         if (gameOver) return;
-        setBoard((prev) => {
+        const cell = board[index];
+        if (!cell.hidden) return;
+
+        setBoard(prev => {
             const newBoard = [...prev];
-            if (!newBoard[index].hidden) return prev;
-            newBoard[index].hidden = false;
-
-            setAttempts((prev) => prev + 1);
-
-            if (newBoard[index].hasItem) {
-                setGameOver(true);
-            }
+            newBoard[index] = { ...cell, hidden: false };
             return newBoard;
         });
+
+        setAttempts(a => a + 1);
+
+        if (cell.hasItem) {
+            setGameOver(true);
+        }
     };
 
     const handleNewBoard = () => {
